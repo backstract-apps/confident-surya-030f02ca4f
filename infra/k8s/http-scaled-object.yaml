@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: confident-surya-030f02ca4f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-540b3d-coll-bfbdb076addc4893a75dab9e9c5ad591/ # e.g. /infallible-naveen-... confident-surya-030f02ca4f/
+  scaleTargetRef:
+    name: confident-surya-030f02ca4f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: confident-surya-030f02ca4f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
